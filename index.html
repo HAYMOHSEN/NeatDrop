@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NeatDrop — Autopilot for your Downloads & Desktop</title>
+<meta name="description" content="NeatDrop keeps Downloads and Desktop tidy automatically, renames cryptic PDFs and screenshots on your PC, and clears out used installers safely. No account, no tracking, works offline.">
+<link rel="icon" href="img/favicon.png">
+<style>
+  :root{--bg:#090d1a;--bg1:#0c1223;--card:#121a30;--stroke:#232f52;--text:#e8eef8;--muted:#9aa8c2;--dim:#64748f;--teal:#2dd4bf;--cyan:#22d3ee;--violet:#a78bfa;--amber:#fbbf24}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI Variable Text","Segoe UI",Inter,system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+  a{color:var(--cyan)}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+  header{position:sticky;top:0;z-index:10;background:rgba(9,13,26,.82);backdrop-filter:blur(10px);border-bottom:1px solid #1a2442}
+  header .wrap{display:flex;align-items:center;gap:12px;height:64px}
+  header img{width:34px;height:34px}
+  header b{font-size:19px;letter-spacing:-.01em}
+  header nav{margin-left:auto;display:flex;gap:22px;font-size:14px}
+  header nav a{color:var(--muted);text-decoration:none}
+  header nav a:hover{color:var(--text)}
+  .hero{position:relative;overflow:hidden;padding:88px 0 40px}
+  .hero:before{content:"";position:absolute;inset:-30% -10% auto auto;width:900px;height:900px;background:radial-gradient(circle,rgba(34,211,238,.22),transparent 60%);pointer-events:none}
+  .hero:after{content:"";position:absolute;inset:auto auto -40% -10%;width:800px;height:800px;background:radial-gradient(circle,rgba(99,102,241,.22),transparent 60%);pointer-events:none}
+  .kicker{display:inline-block;padding:6px 14px;border-radius:999px;background:rgba(45,212,191,.12);border:1px solid rgba(45,212,191,.35);color:var(--teal);font-weight:600;font-size:13px;letter-spacing:.02em}
+  h1{font-size:clamp(38px,6vw,68px);line-height:1.04;letter-spacing:-.03em;margin:18px 0 16px;max-width:880px}
+  h1 span{background:linear-gradient(100deg,var(--teal),var(--cyan) 50%,var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lead{font-size:20px;color:var(--muted);max-width:720px;margin:0 0 30px}
+  .cta{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:12px;font-weight:700;text-decoration:none;font-size:16px}
+  .btn.primary{background:linear-gradient(100deg,var(--teal),var(--cyan));color:#042020;box-shadow:0 10px 40px rgba(45,212,191,.25)}
+  .btn.ghost{border:1px solid var(--stroke);color:var(--text);background:#111a31}
+  .small{color:var(--dim);font-size:13px}
+  .shot{position:relative;margin:56px auto 0;border-radius:18px;overflow:hidden;border:1px solid #26345c;box-shadow:0 40px 120px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.03)}
+  .shot img{display:block;width:100%;height:auto}
+  section{padding:80px 0}
+  h2{font-size:clamp(28px,3.6vw,40px);letter-spacing:-.02em;margin:0 0 12px}
+  .sub{color:var(--muted);max-width:680px;margin:0 0 36px;font-size:17px}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .card{background:var(--card);border:1px solid #1c2747;border-radius:16px;padding:24px}
+  .card .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:22px;margin-bottom:14px}
+  .card h3{margin:0 0 6px;font-size:18px}
+  .card p{margin:0;color:var(--muted);font-size:15px}
+  .split{display:grid;grid-template-columns:1fr 1.25fr;gap:44px;align-items:center}
+  .split.rev{grid-template-columns:1.25fr 1fr}
+  .split .shot{margin:0}
+  ul.ticks{list-style:none;padding:0;margin:18px 0 0}
+  ul.ticks li{padding:7px 0 7px 30px;position:relative;color:var(--muted)}
+  ul.ticks li:before{content:"✓";position:absolute;left:0;top:7px;color:var(--teal);font-weight:800}
+  .band{background:linear-gradient(120deg,#0d4f52,#2c2878);border-radius:24px;padding:48px;display:flex;gap:30px;align-items:center;justify-content:space-between;flex-wrap:wrap;border:1px solid rgba(255,255,255,.08)}
+  .band h2{margin:0}
+  footer{border-top:1px solid #1a2442;padding:30px 0;color:var(--dim);font-size:14px}
+  footer .wrap{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between}
+  @media (max-width:880px){.grid{grid-template-columns:1fr}.split,.split.rev{grid-template-columns:1fr}header nav{display:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <img src="img/icon.png" alt="">
+  <b>NeatDrop</b>
+  <nav><a href="#features">Features</a><a href="#privacy">Privacy</a><a href="privacy-policy.html">Privacy policy</a><a href="mailto:haymohsen@gmail.com">Support</a></nav>
+</div></header>
+
+<div class="hero"><div class="wrap" style="position:relative;z-index:1">
+  <span class="kicker">For Windows 10 &amp; 11 · by Jotech</span>
+  <h1>Your Downloads folder, <span>tidy on autopilot.</span></h1>
+  <p class="lead">NeatDrop sorts new files the moment they finish downloading, gives cryptic PDFs and screenshots names that make sense, and clears out installers you already used — safely, privately, and with one-click undo.</p>
+  <div class="cta">
+    <a class="btn primary" href="#get">Get it from the Microsoft Store</a>
+    <a class="btn ghost" href="#features">See how it works</a>
+  </div>
+  <div class="shot"><img src="img/01_overview.jpg" alt="NeatDrop overview: loose files by type, watched folders and automation settings"></div>
+</div></div>
+
+<section id="features"><div class="wrap">
+  <h2>Everything a messy folder needs. Nothing it doesn't.</h2>
+  <p class="sub">Built for people whose Desktop and Downloads fill up faster than they can think about them.</p>
+  <div class="grid">
+    <div class="card"><div class="ic" style="background:rgba(45,212,191,.14);color:#2dd4bf">⚡</div><h3>Autopilot</h3><p>New files are sorted into clear folders once they finish downloading — even with the window closed.</p></div>
+    <div class="card"><div class="ic" style="background:rgba(167,139,250,.16);color:#a78bfa">✦</div><h3>Smart rename</h3><p>“Document (4).pdf” becomes “2026-11-27_Electricity_Bill.pdf”. Text is read on your PC.</p></div>
+    <div class="card"><div class="ic" style="background:rgba(251,191,36,.14);color:#fbbf24">▣</div><h3>Installer quarantine</h3><p>Used setup files wait, get matched to installed apps, then leave via the Recycle Bin.</p></div>
+    <div class="card"><div class="ic" style="background:rgba(96,165,250,.14);color:#60a5fa">↺</div><h3>One-click undo</h3><p>Every move and rename is logged. Undo one file, or a whole run, instantly.</p></div>
+    <div class="card"><div class="ic" style="background:rgba(52,211,153,.14);color:#34d399">◎</div><h3>Preview first</h3><p>See exactly what will move — and what will wait — before anything happens.</p></div>
+    <div class="card"><div class="ic" style="background:rgba(251,113,133,.14);color:#fb7185">⛨</div><h3>Careful by design</h3><p>Waits for downloads, skips files in use, never overwrites, leaves shortcuts alone.</p></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap split">
+  <div>
+    <h2>Names that tell you what's inside</h2>
+    <p class="sub" style="margin-bottom:0">Bills, statements, receipts, payslips, tickets, contracts — NeatDrop recognizes them in English and Arabic and suggests a dated, searchable name. Review, edit, apply.</p>
+    <ul class="ticks"><li>Reads PDFs and screenshots on-device</li><li>Only touches meaningless names, if you want</li><li>High-confidence renames can run on autopilot</li></ul>
+  </div>
+  <div class="shot"><img src="img/02_smart-rename.jpg" alt="Smart rename suggestions"></div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap split rev">
+  <div class="shot"><img src="img/06_rule-editor.jpg" alt="Rule editor with live test"></div>
+  <div>
+    <h2>Your rules, tested live</h2>
+    <p class="sub" style="margin-bottom:0">Pick file types and keywords, how long to wait, and any destination — even another drive — with optional monthly folders. Type a file name to see instantly whether it matches.</p>
+    <ul class="ticks"><li>Drag any folder or USB drive onto the window to tidy it once</li><li>Watch Downloads, Desktop and any folder you add</li><li>Safe demo workspace to try it all (F9)</li></ul>
+  </div>
+</div></section>
+
+<section id="privacy" style="padding-top:0"><div class="wrap split">
+  <div>
+    <h2>Private by design</h2>
+    <p class="sub" style="margin-bottom:0">No account. No ads. No tracking. NeatDrop works offline and never uploads your files or their contents. Automatic clean-ups use the Recycle Bin, so nothing is lost.</p>
+    <p class="small" style="margin-top:16px"><a href="privacy-policy.html">Read the privacy policy</a></p>
+  </div>
+  <div class="shot"><img src="img/05_history.jpg" alt="History with one-click undo"></div>
+</div></section>
+
+<section id="get" style="padding-top:0"><div class="wrap">
+  <div class="band">
+    <div><h2>Give your folders their space back.</h2><p class="small" style="color:#cfe9ee;margin:8px 0 0">Windows 10 (1809+) and Windows 11 · 64-bit</p></div>
+    <a class="btn primary" href="https://apps.microsoft.com/search?query=NeatDrop">Get NeatDrop</a>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <span>© 2026 Jotech · NeatDrop</span>
+  <span><a href="privacy-policy.html">Privacy policy</a> · <a href="mailto:haymohsen@gmail.com">haymohsen@gmail.com</a></span>
+</div></footer>
+</body>
+</html>
